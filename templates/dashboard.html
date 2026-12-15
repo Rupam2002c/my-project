@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CareDesk{% endblock %}
+{% block content %}
+<h1>Good to see you, {{ session.user }} 👋</h1>
+<p class="muted">Here's a quick look at your hospital today.</p>
+
+<section class="stats">
+  <div class="card stat"><span>{{ stats.total }}</span>Patients</div>
+  <div class="card stat"><span>{{ stats.doctors }}</span>Doctors</div>
+  <div class="card stat"><span>{{ stats.avg_age or '–' }}</span>Average age</div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h2>Patients per doctor</h2>
+    {% for row in by_doctor %}
+      <div class="bar-row">
+        <div class="bar-label">{{ row.label }}</div>
+        <div class="bar"><div style="width: {{ row.pct }}%"></div></div>
+        <div class="bar-count">{{ row.total }}</div>
+      </div>
+    {% else %}
+      <p class="muted">No data yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Most common conditions</h2>
+    {% for row in by_disease %}
+      <div class="bar-row">
+        <div class="bar-label">{{ row.label }}</div>
+        <div class="bar alt"><div style="width: {{ row.pct }}%"></div></div>
+        <div class="bar-count">{{ row.total }}</div>
+      </div>
+    {% else %}
+      <p class="muted">No data yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="card">
+  <div class="row-between">
+    <h2>Recently added</h2>
+    <a class="btn small" href="{{ url_for('add_patient') }}">+ Add patient</a>
+  </div>
+  {% if recent %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>ID</th><th>Name</th><th>Age</th><th>Disease</th><th>Doctor</th></tr>
+      {% for p in recent %}
+      <tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.age }}</td>
+          <td>{{ p.disease }}</td><td>{{ p.doctor }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+    <p class="muted">No patients yet. Add your first one to get started.</p>
+  {% endif %}
+</div>
+{% endblock %}
