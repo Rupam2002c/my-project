@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} patient · CareDesk{% endblock %}
+{% block content %}
+<h1>{{ 'Edit patient' if editing else 'Add a new patient' }}</h1>
+
+<form method="post" class="card form-card">
+  <label for="name">Full name</label>
+  <input id="name" name="name" value="{{ patient.name or '' }}" required autofocus>
+
+  <label for="age">Age</label>
+  <input id="age" name="age" type="number" min="0" max="120" value="{{ patient.age or '' }}" required>
+
+  <label for="disease">Disease / condition</label>
+  <input id="disease" name="disease" value="{{ patient.disease or '' }}" required>
+
+  <label for="doctor">Doctor</label>
+  <input id="doctor" name="doctor" value="{{ patient.doctor or '' }}" required>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">{{ 'Save changes' if editing else 'Add patient' }}</button>
+    <a class="btn ghost" href="{{ url_for('patients') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
